@@ -8,6 +8,16 @@
     'conditions': [
       [ 'toolset!=""', {
         'msbuild_toolset':'<(toolset)'
+      }],
+      [ 'OS == "linux"', {
+        'cflags': [ '-fvisibility=hidden' ],
+        'cflags_cc': [ '-fvisibility-inlines-hidden' ]
+      }],
+      [ 'OS == "mac"', {
+        'xcode_settings': {
+          'GCC_SYMBOLS_PRIVATE_EXTERN': 'YES',
+          'GCC_INLINES_ARE_PRIVATE_EXTERN': 'YES'
+        }
       }]
     ],
     'configurations': {
@@ -46,8 +56,7 @@
           ],
           'GCC_OPTIMIZATION_LEVEL': '3',
           'GCC_GENERATE_DEBUGGING_SYMBOLS': 'NO',
-          'DEAD_CODE_STRIPPING': 'YES',
-          'GCC_INLINES_ARE_PRIVATE_EXTERN': 'YES'
+          'DEAD_CODE_STRIPPING': 'YES'
         },
         'msvs_settings': {
           'VCCLCompilerTool': {
