@@ -117,9 +117,6 @@
         'action_before_build',
       ],
       'conditions': [
-        ["OS == 'linux'", {
-            'cflags': [ '-fvisibility=hidden' ]
-        }],
         ["sqlite_magic != ''", {
             'defines': [
               'SQLITE_FILE_HEADER="<(sqlite_magic)"'

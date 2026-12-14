@@ -51,8 +51,15 @@
             "libraries": [
                "-l<(sqlite_libname)"
             ],
-            "conditions": [ [ "OS=='linux'", {"libraries+":["-Wl,-rpath=<@(sqlite)/lib"]} ] ],
-            "conditions": [ [ "OS!='win'", {"libraries+":["-L<@(sqlite)/lib"]} ] ],
+            "conditions": [
+              [ "OS=='linux'", {
+                "libraries+": [ "-Wl,-rpath=<@(sqlite)/lib" ]
+              } ],
+              [ "OS!='win'", {
+                "libraries+": [ "-L<@(sqlite)/lib" ],
+                "defines": [ "SQLITE_API=__attribute__((visibility(\"default\")))" ]
+              } ]
+            ],
             'msvs_settings': {
               'VCLinkerTool': {
                 'AdditionalLibraryDirectories': [
@@ -65,6 +72,11 @@
             "dependencies": [
               "<!(node -p \"require('node-addon-api').gyp\")",
               "deps/sqlite3.gyp:sqlite3"
+            ],
+            "conditions": [
+              [ "OS=='linux'", {
+                "ldflags": [ "-Wl,--exclude-libs,ALL" ]
+              } ]
             ]
         }
         ]
